@@ -1,0 +1,29 @@
+[
+  { "id": "reasoner-deep-a", "vendorFamily": "family-a", "capabilities": ["reasoning.deep", "architecture", "review.security"], "costProfile": { "relativeCost": 5, "relativeLatency": 4 }, "adapter": { "type": "mock" } },
+  { "id": "reasoner-balanced-a", "vendorFamily": "family-a", "capabilities": ["reasoning.balanced", "code.write", "code.debug", "code.review", "editing.copy", "writing.general", "data.analysis", "planning", "project.management", "fact.check"], "costProfile": { "relativeCost": 2, "relativeLatency": 2 }, "adapter": { "type": "mock" } },
+  { "id": "reasoner-fast-a", "vendorFamily": "family-a", "capabilities": ["reasoning.fast", "classification", "editing.copy", "project.management"], "costProfile": { "relativeCost": 1, "relativeLatency": 1 }, "adapter": { "type": "mock" } },
+  { "id": "narrative-a", "vendorFamily": "family-a", "capabilities": ["writing.narrative"], "costProfile": { "relativeCost": 2, "relativeLatency": 2 }, "adapter": { "type": "mock" } },
+
+  { "id": "generalist-b", "vendorFamily": "family-b", "capabilities": ["reasoning.balanced", "writing.general", "editing.copy", "translation", "data.analysis", "project.management", "image.generate", "audio.generate", "video.generate", "code.write", "code.review"], "costProfile": { "relativeCost": 2, "relativeLatency": 2 }, "adapter": { "type": "mock" } },
+
+  { "id": "longcontext-c", "vendorFamily": "family-c", "capabilities": ["reasoning.balanced", "research.web", "video.generate", "image.generate", "architecture", "review.risk"], "costProfile": { "relativeCost": 2, "relativeLatency": 3 }, "adapter": { "type": "mock" } },
+
+  { "id": "pulse-d", "vendorFamily": "family-d", "capabilities": ["research.web", "classification"], "costProfile": { "relativeCost": 2, "relativeLatency": 1 }, "adapter": { "type": "mock" } },
+
+  { "id": "citer-e", "vendorFamily": "family-e", "capabilities": ["fact.check", "research.web", "research.academic"], "costProfile": { "relativeCost": 1, "relativeLatency": 1 }, "adapter": { "type": "mock" } },
+
+  { "id": "privacy-drafter-f", "vendorFamily": "family-f", "capabilities": ["privacy.safe_draft", "writing.general", "editing.copy"], "costProfile": { "relativeCost": 2, "relativeLatency": 2 }, "privacySafe": true, "adapter": { "type": "mock" } },
+
+  { "id": "humanizer-g", "vendorFamily": "family-g", "capabilities": ["humanize"], "costProfile": { "relativeCost": 1, "relativeLatency": 1 }, "adapter": { "type": "mock" } },
+
+  { "id": "legal-reviewer-h", "vendorFamily": "family-h", "capabilities": ["review.legal"], "costProfile": { "relativeCost": 4, "relativeLatency": 3 }, "adapter": { "type": "mock" } },
+  { "id": "medical-reviewer-i", "vendorFamily": "family-i", "capabilities": ["review.medical"], "costProfile": { "relativeCost": 4, "relativeLatency": 3 }, "adapter": { "type": "mock" } },
+  { "id": "religious-reviewer-j", "vendorFamily": "family-j", "capabilities": ["review.religious"], "costProfile": { "relativeCost": 3, "relativeLatency": 3 }, "adapter": { "type": "mock" } },
+  { "id": "historical-reviewer-k", "vendorFamily": "family-k", "capabilities": ["review.historical"], "costProfile": { "relativeCost": 3, "relativeLatency": 3 }, "adapter": { "type": "mock" } },
+  { "id": "academic-reviewer-l", "vendorFamily": "family-l", "capabilities": ["review.academic", "review.independent", "research.academic"], "costProfile": { "relativeCost": 3, "relativeLatency": 3 }, "adapter": { "type": "mock" } },
+  { "id": "critic-m", "vendorFamily": "family-m", "capabilities": ["review.independent"], "costProfile": { "relativeCost": 3, "relativeLatency": 2 }, "adapter": { "type": "mock" } },
+
+  { "id": "local-reasoner", "vendorFamily": "local", "capabilities": ["reasoning.balanced", "code.write", "code.debug", "classification", "data.analysis", "writing.general", "writing.narrative", "translation", "planning", "fact.check", "privacy.safe_draft"], "costProfile": { "relativeCost": 0, "relativeLatency": 3 }, "privacySafe": true, "adapter": { "type": "mock" } },
+  { "id": "local-coder", "vendorFamily": "local", "capabilities": ["code.write", "code.debug", "code.review"], "costProfile": { "relativeCost": 0, "relativeLatency": 3 }, "privacySafe": true, "adapter": { "type": "mock" } },
+  { "id": "local-classifier", "vendorFamily": "local", "capabilities": ["classification", "reasoning.fast"], "costProfile": { "relativeCost": 0, "relativeLatency": 1 }, "privacySafe": true, "adapter": { "type": "mock" } }
+]

@@ -1,0 +1,43 @@
+{
+  "roles": [
+    { "capability": "reasoning.deep", "primary": ["reasoner-deep-a"], "secondary": ["longcontext-c"], "cheapest": ["local-reasoner"] },
+    { "capability": "reasoning.balanced", "primary": ["reasoner-balanced-a"], "secondary": ["generalist-b"], "cheapest": ["local-reasoner"] },
+    { "capability": "reasoning.fast", "primary": ["reasoner-fast-a"], "secondary": ["local-classifier"], "cheapest": ["local-classifier"] },
+    { "capability": "classification", "primary": ["local-classifier"], "secondary": ["reasoner-fast-a"], "cheapest": ["local-classifier"] },
+
+    { "capability": "research.web", "primary": ["citer-e"], "secondary": ["longcontext-c"], "cheapest": ["pulse-d"] },
+    { "capability": "research.academic", "primary": ["academic-reviewer-l"], "secondary": ["citer-e"], "cheapest": [] },
+    { "capability": "fact.check", "primary": ["citer-e"], "secondary": ["reasoner-balanced-a"], "cheapest": ["local-reasoner"] },
+
+    { "capability": "code.write", "primary": ["reasoner-balanced-a"], "secondary": ["generalist-b"], "cheapest": ["local-coder"] },
+    { "capability": "code.debug", "primary": ["reasoner-balanced-a"], "secondary": ["reasoner-deep-a"], "cheapest": ["local-coder"] },
+    { "capability": "code.review", "primary": ["reasoner-balanced-a"], "secondary": ["generalist-b"], "cheapest": ["local-coder"] },
+    { "capability": "architecture", "primary": ["reasoner-deep-a"], "secondary": ["longcontext-c"], "cheapest": [] },
+    { "capability": "review.security", "primary": ["reasoner-deep-a"], "secondary": ["reasoner-balanced-a"], "cheapest": [] },
+
+    { "capability": "writing.narrative", "primary": ["narrative-a"], "secondary": ["reasoner-balanced-a"], "cheapest": ["local-reasoner"] },
+    { "capability": "writing.general", "primary": ["reasoner-balanced-a"], "secondary": ["generalist-b"], "cheapest": ["local-reasoner"] },
+    { "capability": "editing.copy", "primary": ["reasoner-balanced-a"], "secondary": ["generalist-b"], "cheapest": ["reasoner-fast-a"] },
+    { "capability": "translation", "primary": ["generalist-b"], "secondary": ["longcontext-c"], "cheapest": ["local-reasoner"] },
+    { "capability": "humanize", "primary": ["humanizer-g"], "secondary": ["narrative-a"], "cheapest": [] },
+
+    { "capability": "image.generate", "primary": ["generalist-b"], "secondary": ["longcontext-c"], "cheapest": [] },
+    { "capability": "video.generate", "primary": ["longcontext-c"], "secondary": ["generalist-b"], "cheapest": [] },
+    { "capability": "audio.generate", "primary": ["generalist-b"], "secondary": ["longcontext-c"], "cheapest": [] },
+    { "capability": "design", "primary": ["reasoner-balanced-a"], "secondary": ["generalist-b"], "cheapest": [] },
+
+    { "capability": "review.independent", "primary": ["critic-m"], "secondary": ["academic-reviewer-l"], "cheapest": [] },
+    { "capability": "review.legal", "primary": ["legal-reviewer-h"], "secondary": ["reasoner-deep-a"], "cheapest": [] },
+    { "capability": "review.medical", "primary": ["medical-reviewer-i"], "secondary": ["reasoner-deep-a"], "cheapest": [] },
+    { "capability": "review.religious", "primary": ["religious-reviewer-j"], "secondary": ["reasoner-deep-a"], "cheapest": [] },
+    { "capability": "review.historical", "primary": ["historical-reviewer-k"], "secondary": ["reasoner-deep-a"], "cheapest": [] },
+    { "capability": "review.academic", "primary": ["academic-reviewer-l"], "secondary": ["reasoner-deep-a"], "cheapest": [] },
+    { "capability": "review.risk", "primary": ["longcontext-c"], "secondary": ["reasoner-deep-a"], "cheapest": [] },
+
+    { "capability": "privacy.safe_draft", "primary": ["privacy-drafter-f"], "secondary": ["local-reasoner"], "cheapest": ["local-reasoner"] },
+
+    { "capability": "data.analysis", "primary": ["reasoner-balanced-a"], "secondary": ["generalist-b"], "cheapest": ["local-reasoner"] },
+    { "capability": "planning", "primary": ["reasoner-balanced-a"], "secondary": ["reasoner-deep-a"], "cheapest": ["local-reasoner"] },
+    { "capability": "project.management", "primary": ["reasoner-balanced-a"], "secondary": ["generalist-b"], "cheapest": ["reasoner-fast-a"] }
+  ]
+}

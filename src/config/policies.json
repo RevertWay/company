@@ -1,0 +1,47 @@
+{
+  "humanization": {
+    "enabled": true,
+    "allowedWhen": "user_authored_or_substantively_edited",
+    "disallowedContexts": [
+      "academic_submission_without_disclosure",
+      "professional_byline_without_disclosure",
+      "legal_filing"
+    ]
+  },
+  "evidence": {
+    "minSupportStrength": "partial",
+    "requireSourceForEveryClaim": true
+  },
+  "citation": {
+    "style": "harvard",
+    "requireForCategories": ["research", "academic_literature", "primary_sources", "fact_checking"]
+  },
+  "internet": {
+    "defaultAllowed": true,
+    "requiredForCheckableClaims": true
+  },
+  "privacy": {
+    "restrictedRequiresLocalOnly": true,
+    "sensitivePatterns": [
+      "\\b\\d{3}-\\d{2}-\\d{4}\\b",
+      "password",
+      "diagnosis",
+      "medical record",
+      "bank account",
+      "sort code",
+      "national insurance"
+    ]
+  },
+  "academic": {
+    "requireCitationTrail": true,
+    "requireIndependentAcademicReview": true
+  },
+  "security": {
+    "requireIndependentReviewForCode": true,
+    "requireHumanSignOffBeforeShip": true
+  },
+  "cost": {
+    "maxEscalations": 2,
+    "startTier": "cheapest"
+  }
+}
