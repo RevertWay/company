@@ -1,6 +1,7 @@
 export * from "./core/index.js";
 export * from "./config/schema.js";
 export * from "./config/loadConfig.js";
+export * from "./config/validate.js";
 export * from "./providers/ProviderRegistry.js";
 export * from "./providers/adapters/MockProvider.js";
 export * from "./providers/adapters/HttpJsonProvider.js";

@@ -146,6 +146,32 @@ Three zod-validated JSON files, loaded and validated by `config/loadConfig.ts`:
 `loadConfig()` accepts path overrides, so a host application (or a test) can
 point at its own config directory without forking this repo.
 
+`loadConfig()` also runs `validate.ts`'s `validateProviderReferences()` after
+parsing both files: every provider id referenced anywhere in
+`capability-registry.json` must exist in `providers.json`, checked eagerly at
+load time. Without this, a typo'd id only surfaced the first time some task
+happened to route to that capability — an audit finding fixed before v0.1.0.
+
+## 5a. Build output
+
+`pnpm build` does not simply run `tsc`. Two things had to be true for
+`dist/` to be a real, consumable artifact rather than something that only
+type-checks:
+
+- **`tsconfig.build.json`** (extending the root `tsconfig.json`, which is
+  `noEmit: true` and covers `src` + `examples` + `tests` for type-checking
+  only) restricts emission to `src/**/*.ts` with `rootDir: "src"`, so
+  `dist/` mirrors `src/` directly instead of also containing compiled
+  copies of the examples and tests.
+- **`scripts/copy-config-assets.mjs`** copies `src/config/*.json` into
+  `dist/config/` after `tsc` runs. `loadConfig.ts` reads those files via
+  `fs.readFileSync` at runtime, relative to its own compiled location —
+  `tsc` never copies non-source assets, so without this step `dist/` passed
+  every type check while being broken the instant anything actually called
+  `loadConfig()`. This was caught by running the compiled output directly
+  (`node -e "import('./dist/index.js')..."`), not by `tsc --noEmit` alone —
+  worth remembering before trusting a type-check as proof a build works.
+
 ## 6. Example execution pipelines
 
 `examples/research-task.ts`, `examples/coding-task.ts`, and

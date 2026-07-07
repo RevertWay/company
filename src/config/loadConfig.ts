@@ -9,6 +9,7 @@ import {
   providersConfigSchema,
   type ProviderConfig
 } from "./schema.js";
+import { validateProviderReferences } from "./validate.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -45,6 +46,8 @@ export function loadConfig(paths: ConfigPaths = {}): LoadedConfig {
   const capabilityRegistry = capabilityRegistrySchema.parse(capabilityRegistryRaw);
   const policies = policyConfigSchema.parse(policiesRaw);
   const providers = providersConfigSchema.parse(providersRaw);
+
+  validateProviderReferences(capabilityRegistry, providers);
 
   return { capabilityRegistry, policies, providers };
 }

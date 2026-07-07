@@ -1,0 +1,15 @@
+# Normalize everything to LF in the repository, regardless of the checkout
+# platform's line-ending settings — avoids the CRLF/LF churn on every commit
+# that a mixed Windows/Unix contributor base otherwise produces.
+* text=auto eol=lf
+
+*.ts text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Generated — don't ask reviewers to read a lockfile diff line-by-line.
+pnpm-lock.yaml linguist-generated=true -diff

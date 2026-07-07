@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Build & test (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: ["20.9.0", "22"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+      - name: Smoke-test the compiled package
+        run: |
+          node -e "
+          import('./dist/index.js').then(async (mod) => {
+            const orchestrator = mod.createOrchestrator();
+            const run = await orchestrator.run({ id: 'ci-smoke-1', text: 'Write a short paragraph about the sea.' });
+            if (!run.finalOutput) { throw new Error('compiled package produced no output'); }
+            console.log('dist/ smoke test ok:', run.confidence.level);
+          }).catch((err) => { console.error(err); process.exit(1); });
+          "
+
+      - name: Run example pipelines
+        run: |
+          pnpm example:research
+          pnpm example:coding
+          pnpm example:publish
